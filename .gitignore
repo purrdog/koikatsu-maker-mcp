@@ -1,0 +1,28 @@
+# .NET / C# build outputs
+**/bin/
+**/obj/
+*.user
+*.suo
+*.dll
+*.pdb
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local captures / test outputs
+preview.png
+*.png
+!docs/**/*.png
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

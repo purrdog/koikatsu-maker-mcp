@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>KoikatsuMakerBridge</AssemblyName>
+    <RootNamespace>KoikatsuMakerBridge</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <!-- Pass -p:GameRoot="..." or set KOIKATSU_GAME_ROOT, or use bridge/build.ps1. -->
+    <GameRoot Condition="'$(GameRoot)' == ''">$(KOIKATSU_GAME_ROOT)</GameRoot>
+  </PropertyGroup>
+
+  <Target Name="ValidateGameRoot" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GameRoot)' == '' Or !Exists('$(GameRoot)\BepInEx\core\BepInEx.dll')"
+           Text="GameRoot is not set or missing BepInEx.dll. Run bridge/build.ps1 -GameRoot '&lt;Koikatsu root&gt;', set KOIKATSU_GAME_ROOT, or pass -p:GameRoot=&lt;Koikatsu root&gt;." />
+    <Error Condition="!Exists('$(GameRoot)\BepInEx\plugins\KKAPI.dll')"
+           Text="KKAPI.dll not found under $(GameRoot)\BepInEx\plugins\KKAPI.dll." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameRoot)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameRoot)\Koikatu_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameRoot)\Koikatu_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameRoot)\Koikatu_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="KKAPI">
+      <HintPath>$(GameRoot)\BepInEx\plugins\KKAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
