@@ -1,7 +1,5 @@
 # Koikatsu Maker MCP (`koikatsu-maker`)
 
-> Language: **English** | [한국어](README.ko.md)
-
 A local **Model Context Protocol (MCP) stdio server**, **BepInEx 5 bridge plugin**, and **Unity 5.6 `.zipmod` ModPacker** that let AI agents (Claude Desktop, Cursor, Antigravity, etc.) safely inspect, edit, preview, and save characters in `Koikatu.exe` Character Maker — and **pair seamlessly with Blender / Blender MCP** to sculpt custom faces, hair, outfits, and accessories without needing Unity 5.6 Editor.
 
 > **Disclaimer:** This repository contains only our bridge plugin, MCP server, and ModPacker source code. It does **not** include the game (`Koikatu.exe`, `Assembly-CSharp.dll`, etc.), BepInEx, mods, or character cards. You must supply your own local Koikatsu installation.
